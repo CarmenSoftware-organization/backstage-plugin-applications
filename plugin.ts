@@ -31,10 +31,10 @@ const plugin: BackstagePlugin = {
     },
   ],
   nav: [
-    { path: '/applications', labelKey: 'nav.applications', icon: AppWindow, permission: 'application.read', groupKey: 'navGroup.backstage', feature: 'applications', before: '/backstage/roles' },
+    { path: '/applications', labelKey: 'nav.applications', icon: AppWindow, permission: 'application.read', groupKey: 'navGroup.backstage', feature: 'applications', order: 30 },
   ],
   features: [
-    { key: 'applications', labelKey: 'nav.applications', groupKey: 'navGroup.backstage', defaultState: 'active', before: 'backstage_roles' },
+    { key: 'applications', labelKey: 'nav.applications', groupKey: 'navGroup.backstage', defaultState: 'active', order: 30 },
   ],
 };
 
