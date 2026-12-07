@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
 import { reachOf } from '../../utils/apiReach';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface ApplicationReachCellProps {
   name: string;

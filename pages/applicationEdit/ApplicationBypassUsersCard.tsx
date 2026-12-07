@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Save } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { Button } from '../../components/ui/button';
-import { Badge } from '../../components/ui/badge';
-import { Label } from '../../components/ui/label';
-import { UserMultiSelect } from '../../components/UserMultiSelect';
-import Can from '../../components/Can';
-import applicationService from '../../services/applicationService';
-import { getErrorDetail } from '../../utils/errorParser';
-import { useI18n } from '../../hooks/useI18n';
-import type { ApplicationBypassUser, UserOption } from '../../types';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Button } from '../../../../components/ui/button';
+import { Badge } from '../../../../components/ui/badge';
+import { Label } from '../../../../components/ui/label';
+import { UserMultiSelect } from '../../../../components/UserMultiSelect';
+import Can from '../../../../components/Can';
+import applicationService from '../../../../services/applicationService';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { ApplicationBypassUser, UserOption } from '../../../../types';
 
 const toOptions = (users: ApplicationBypassUser[]): UserOption[] =>
   users.map((u) => ({ id: u.user_id, name: u.name || u.email || u.user_id, email: u.email }));

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { ApplicationIdentityHero, accessSummary } from './ApplicationIdentityHero';
-import { normalizeAudit } from '../../utils/audit';
+import { normalizeAudit } from '../../../../utils/audit';
 
 describe('accessSummary', () => {
   it('calls out full access', () => {

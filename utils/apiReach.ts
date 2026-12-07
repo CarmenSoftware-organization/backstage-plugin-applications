@@ -1,4 +1,4 @@
-import { moduleOf } from './apiCatalog';
+import { moduleOf } from '../../../utils/apiCatalog';
 
 export interface ApiReachInput {
   /** `allow_all` — every endpoint is granted by rule, so `apiNames` carries none of them. */

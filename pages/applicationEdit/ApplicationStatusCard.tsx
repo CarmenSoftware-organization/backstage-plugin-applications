@@ -1,15 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AlertTriangle, Loader2, Power } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { Button } from '../../components/ui/button';
-import { Badge } from '../../components/ui/badge';
-import { Input } from '../../components/ui/input';
-import { Label } from '../../components/ui/label';
-import { Textarea } from '../../components/ui/textarea';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
-import Can from '../../components/Can';
-import applicationService from '../../services/applicationService';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Button } from '../../../../components/ui/button';
+import { Badge } from '../../../../components/ui/badge';
+import { Input } from '../../../../components/ui/input';
+import { Label } from '../../../../components/ui/label';
+import { Textarea } from '../../../../components/ui/textarea';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import Can from '../../../../components/Can';
+import applicationService from '../../../../services/applicationService';
 import {
   APPLICATION_STATUSES,
   STATUS_BADGE_VARIANT,
@@ -22,12 +22,12 @@ import {
   isPastUntil,
   isSelfLockError,
   toDatetimeLocal,
-} from '../../utils/applicationStatus';
-import { isVersionConflict, notifyVersionConflict } from '../../utils/docVersion';
-import { getErrorDetail } from '../../utils/errorParser';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import type { ApplicationStatus } from '../../types';
+} from '../../../../utils/applicationStatus';
+import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { ApplicationStatus } from '../../../../types';
 
 export interface ApplicationStatusCardProps {
   appId: string;
