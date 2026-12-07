@@ -1,4 +1,4 @@
-# backstage-plugin-applications
+# carmen-backstage-plugin-applications
 
 Applications plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-applications.git src/plugins/applications
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-applications.git src/plugins/applications
 ```
 
 The mount path must be exactly `src/plugins/applications`: the plugin imports core
