@@ -63,7 +63,7 @@ vi.mock('../../../services/applicationService', () => ({
 }));
 
 import ApplicationManagement from './ApplicationManagement';
-import applicationService from '../../../services/applicationService';
+import { applicationService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

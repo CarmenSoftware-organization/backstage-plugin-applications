@@ -1,15 +1,22 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AlertTriangle, Loader2, Power } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Button } from '../../../../components/ui/button';
-import { Badge } from '../../../../components/ui/badge';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { Textarea } from '../../../../components/ui/textarea';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import Can from '../../../../components/Can';
-import applicationService from '../../../../services/applicationService';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
+  Input,
+  Label,
+  Textarea,
+  ConfirmDialog,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { applicationService } from '@carmen/backstage-plugin-sdk/api';
 import {
   APPLICATION_STATUSES,
   STATUS_BADGE_VARIANT,
@@ -22,12 +29,12 @@ import {
   isPastUntil,
   isSelfLockError,
   toDatetimeLocal,
-} from '../../../../utils/applicationStatus';
-import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { ApplicationStatus } from '../../../../types';
+  isVersionConflict,
+  notifyVersionConflict,
+  getErrorDetail,
+  cn,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { ApplicationStatus } from '@carmen/backstage-plugin-sdk/types';
 
 export interface ApplicationStatusCardProps {
   appId: string;

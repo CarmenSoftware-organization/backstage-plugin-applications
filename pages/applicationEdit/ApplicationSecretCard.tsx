@@ -1,22 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Eye, EyeOff, KeyRound, Loader2, RotateCw } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Button } from '../../../../components/ui/button';
-import { Badge } from '../../../../components/ui/badge';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { useAuth } from '../../../../context/AuthContext';
-import applicationService from '../../../../services/applicationService';
-import { hasAppSecret, isAppSecretInvalid } from '../../../../services/appIdentity';
-import { APP_SECRET_ERROR, REMASK_MS, maskedSecret, secretErrorCode } from '../../../../utils/applicationSecret';
-import { formatStatusTime, isOwnApp, isPastUntil } from '../../../../utils/applicationStatus';
-import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { getErrorDetail, isNotFoundError } from '../../../../utils/errorParser';
-import { BACKSTAGE_SCOPED_RECORD } from '../../../../utils/permissions';
-import { HIT_SLOP_44 } from '../../../../lib/hitSlop';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TKey } from '../../../../i18n/types';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
+  ConfirmDialog,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  applicationService,
+  hasAppSecret,
+  isAppSecretInvalid,
+} from '@carmen/backstage-plugin-sdk/api';
+import {
+  APP_SECRET_ERROR,
+  REMASK_MS,
+  maskedSecret,
+  secretErrorCode,
+  formatStatusTime,
+  isOwnApp,
+  isPastUntil,
+  isVersionConflict,
+  notifyVersionConflict,
+  getErrorDetail,
+  isNotFoundError,
+  BACKSTAGE_SCOPED_RECORD,
+  HIT_SLOP_44,
+  cn,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 
 export interface ApplicationSecretCardProps {
   appId: string;
