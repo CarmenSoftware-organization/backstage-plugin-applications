@@ -1,12 +1,13 @@
 import { AlertTriangle } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { cn } from '../../../../lib/utils';
-import type { ApplicationStatus, ApplicationSummaryData, DeviceCount } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card, Skeleton, FetchErrorState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn, APPLICATION_STATUSES, STATUS_LABEL_KEY } from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  ApplicationStatus,
+  ApplicationSummaryData,
+  DeviceCount,
+} from '@carmen/backstage-plugin-sdk/types';
 import { formatDevice } from '../../utils/device';
-import { APPLICATION_STATUSES, STATUS_LABEL_KEY } from '../../../../utils/applicationStatus';
 
 const DEVICE_ORDER = ['web', 'mobile', 'desktop', 'pos'];
 const rank = (d: string) => {

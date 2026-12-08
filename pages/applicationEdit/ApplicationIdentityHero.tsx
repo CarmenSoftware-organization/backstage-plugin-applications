@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { AppWindow, Copy, Check, AlertTriangle, KeyRound } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { moduleOf, countAuthority } from '../../../../utils/apiCatalog';
+import { Card, Badge, AuditMeta } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  moduleOf,
+  countAuthority,
+  cn,
+  type NormalizedAudit,
+  STATUS_BADGE_VARIANT,
+  STATUS_LABEL_KEY,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TFunction } from '@carmen/backstage-plugin-sdk/i18n';
+import type { ApplicationStatus } from '@carmen/backstage-plugin-sdk/types';
 import { reachOf } from '../../utils/apiReach';
-import { cn } from '../../../../lib/utils';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import type { NormalizedAudit } from '../../../../utils/audit';
-import type { TFunction } from '../../../../i18n/types';
-import { useI18n } from '../../../../hooks/useI18n';
 import { formatDevice } from '../../utils/device';
-import { STATUS_BADGE_VARIANT, STATUS_LABEL_KEY } from '../../../../utils/applicationStatus';
-import type { ApplicationStatus } from '../../../../types';
 
 /** One-line summary of an app's API reach — full access, or the granted endpoint/module count. */
 export function accessSummary(allowAll: boolean, apiNames: string[], t?: TFunction): string {

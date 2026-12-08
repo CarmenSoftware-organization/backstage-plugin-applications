@@ -1,4 +1,4 @@
-import { moduleOf } from '../../../utils/apiCatalog';
+import { moduleOf } from '@carmen/backstage-plugin-sdk/utils';
 
 export interface ApiReachInput {
   /** `allow_all` — every endpoint is granted by rule, so `apiNames` carries none of them. */
